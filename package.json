@@ -1,0 +1,26 @@
+{
+  "name": "wuziqi-wang",
+  "version": "1.0.0",
+  "description": "五子棋汪 · 单机对弈、战术课堂与逐手复盘",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build": "node build.mjs",
+    "start": "node server.mjs",
+    "ui": "node tests/ui.mjs"
+  },
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "lucide-react": "^1.98.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3"
+  }
+}
