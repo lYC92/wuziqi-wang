@@ -1537,3 +1537,329 @@ input[type='range'] {
     background: #ffebbf;
   }
 }
+
+/* Multi-move courses */
+.learn-tip,
+.watch,
+.continue {
+  color: var(--teal);
+  font-size: 15px;
+  min-height: 32px;
+  padding: 0 3px;
+  gap: 5px;
+}
+.learn-tip {
+  margin-top: 4px;
+  align-self: flex-start;
+}
+.learn-tip svg.lucide,
+.continue svg.lucide {
+  width: 17px;
+}
+.curriculum-tabs,
+.responses {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 18px 0 12px;
+  border-radius: 16px;
+  padding: 5px;
+  background: #f2e1be;
+}
+.curriculum-tabs button,
+.responses button {
+  flex: 1;
+  min-height: 44px;
+  padding: 4px 8px;
+  border-radius: 12px;
+}
+.curriculum-tabs button[aria-pressed='true'],
+.responses button[aria-pressed='true'] {
+  color: white;
+  background: linear-gradient(#2fa789, #11775f);
+  box-shadow:
+    0 2px #0c5e47,
+    inset 0 1px #fff9;
+}
+.curriculum-guide {
+  font-size: 15px;
+  color: var(--muted);
+  margin: 10px 0 16px;
+}
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+}
+.course {
+  background: linear-gradient(115deg, #fffdf6, #fff0ce);
+  border: 1px solid #dcb983;
+  box-shadow: 0 2px #d3aa74;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 16px;
+  border-radius: 16px;
+  padding: 13px 17px;
+  white-space: normal;
+}
+.course:hover {
+  background: #fff0cb !important;
+}
+.course > svg:last-child {
+  margin-left: auto;
+  color: #aa7541;
+}
+.course b {
+  font-size: 18px;
+  color: #543321;
+}
+.course small {
+  margin: 5px 0 7px;
+}
+.course i {
+  font-size: 12px;
+  font-style: normal;
+  color: #a35f24;
+  background: #ffe7b9;
+  border-radius: 7px;
+  padding: 2px 7px;
+  white-space: nowrap;
+  display: inline-block;
+}
+.course .complete {
+  color: var(--teal);
+  background: #dbefd8;
+  margin-left: 5px;
+}
+.mini-board {
+  flex: none;
+  width: 76px;
+  border-radius: 9px;
+  background:
+    linear-gradient(135deg, #ffe3ac20, #cc76282a),
+    var(--wood) center/cover;
+  box-shadow: 0 2px 0 #ad723a;
+  border: 1px solid #c18343;
+}
+.teacher {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+.teacher img {
+  width: 68px;
+}
+.teacher b {
+  color: var(--teal);
+  font-size: 20px;
+}
+.teacher small {
+  font-size: 13px;
+}
+.teacher .watch {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.train .responses {
+  margin: 13px 0 0;
+}
+.responses button {
+  font-size: 15px;
+  min-height: 33px;
+}
+.trail {
+  display: flex;
+  gap: 6px;
+  margin: 18px 0;
+}
+.trail i {
+  flex: 1;
+  border-radius: 3px;
+  height: 6px;
+  background: #edd7ad;
+}
+.trail i.passed {
+  background: #26997c;
+}
+.trail i.now {
+  background: #f4a936;
+}
+.train .ask {
+  font-weight: 700;
+  font-size: 18px;
+}
+.train .ask b {
+  color: #a14e1e;
+}
+.train .previous {
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 16px;
+}
+.train .mistake {
+  background: #ffe4cc;
+  color: #953e17;
+  margin-top: 10px;
+  font-size: 15px;
+  border-radius: 12px;
+  padding: 8px 12px;
+}
+.drill-buttons {
+  margin-top: 20px;
+  gap: 10px;
+}
+.drill-buttons button {
+  font-size: 16px;
+  padding: 0 8px;
+  height: 46px;
+}
+.train .continue {
+  margin: 16px auto 0;
+  display: flex;
+}
+@media (max-width: 960px) {
+  .course {
+    padding: 10px;
+    gap: 10px;
+  }
+  .mini-board {
+    width: 62px;
+  }
+  .course small {
+    font-size: 13px;
+  }
+  .teacher {
+    gap: 8px;
+  }
+  .teacher img {
+    width: 49px;
+  }
+  .teacher small {
+    font-size: 11px;
+  }
+  .teacher b {
+    font-size: 17px;
+  }
+  .teacher .watch,
+  .learn-tip {
+    font-size: 13px;
+  }
+  .train .ask {
+    font-size: 16px;
+  }
+  .train .previous,
+  .train .mistake,
+  .train .contrast {
+    font-size: 14px;
+    margin-block: 6px;
+  }
+  .train .responses {
+    margin-top: 8px;
+  }
+  .responses button {
+    font-size: 14px;
+    min-height: 30px;
+  }
+  .trail {
+    margin: 11px 0;
+  }
+  .drill-buttons {
+    margin-top: 13px;
+  }
+  .drill-buttons button {
+    height: 38px;
+    min-height: 38px;
+    font-size: 15px;
+  }
+  .train .continue {
+    margin-top: 8px;
+  }
+}
+@media (max-width: 730px) {
+  .course-grid {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .curriculum-tabs {
+    margin: 11px 0 9px;
+    gap: 2px;
+    padding: 4px;
+  }
+  .curriculum-tabs button {
+    font-size: 14px;
+    padding: 0 3px;
+    gap: 4px;
+    min-height: 37px;
+  }
+  .curriculum-guide {
+    font-size: 13px;
+    margin: 9px 0;
+  }
+  .course b {
+    font-size: 16px;
+  }
+  .course small {
+    margin: 3px 0 5px;
+  }
+  .course i {
+    font-size: 11px;
+  }
+  .course {
+    gap: 12px;
+  }
+}
+@media (max-width: 365px) {
+  .curriculum-tabs svg {
+    display: none;
+  }
+  .mini-board {
+    width: 51px;
+  }
+  .course {
+    gap: 7px;
+    padding: 8px;
+  }
+  .course > svg:last-child {
+    width: 14px;
+  }
+  .course small {
+    font-size: 12px;
+  }
+}
+@media (max-height: 540px) and (min-width: 600px) {
+  .learn-tip {
+    font-size: 12px;
+    min-height: 22px;
+    margin-top: 0;
+  }
+  .train {
+    padding: 10px 14px;
+  }
+  .teacher img {
+    width: 36px;
+  }
+  .teacher b {
+    font-size: 15px;
+  }
+  .teacher {
+    padding: 0 0 6px;
+  }
+  .train .ask {
+    font-size: 14px;
+  }
+  .train .previous,
+  .train .mistake,
+  .train .contrast {
+    font-size: 13px;
+  }
+  .train .drill-buttons button {
+    height: 32px;
+    min-height: 32px;
+  }
+  .train .continue {
+    margin-top: 6px;
+    min-height: 26px;
+  }
+}

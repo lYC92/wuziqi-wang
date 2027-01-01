@@ -32,6 +32,9 @@ import {
   useAnalysis,
   useStored,
 } from './shared.jsx';
+import { Course, Curriculum } from './training.jsx';
+import { courses } from './courses.js';
+import { matchCourse, progressKey, cleared } from './training.js';
 import { wood } from './wood.js';
 import coach from '../assets/coach.webp';
 document.documentElement.style.setProperty('--wood', 'url(' + wood() + ')');
@@ -62,6 +65,7 @@ function App() {
     auto: true,
   });
   const [progress, setProgress] = useStored('wang-study', {});
+  const [tab, setTab] = useState(0);
   const [page, setPage] = useState(0),
     [modal, setModal] = useState(null),
     [detail, setDetail] = useState(null);
@@ -126,10 +130,12 @@ function App() {
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
   });
-  const solve = (i, ok) => {
-    if (ok || progress[i] !== 'done') setProgress({ ...progress, [i]: ok ? 'done' : 'wrong' });
+  const solve = (i, ok, solo = false) => {
+    if (progress[i] === 'solo' || (!ok && cleared(progress[i]))) return;
+    setProgress({ ...progress, [i]: ok ? (solo ? 'solo' : 'done') : 'wrong' });
   };
   const ready = human && !win;
+  const tip = ready && (show || tutoring) ? matchCourse(moves, best) : null;
   const [theme, note] = win
     ? [
         result(win, side),
@@ -157,11 +163,16 @@ function App() {
             : level === 1 && moves.length === starter.length && game.mode === '教学局'
               ? ['教学局', '试试一子两用！找一个交叉点，让黑棋同时形成冲四和活三。']
               : tutoring
-                ? hint(moves, best)
+                ? tip
+                  ? [tip.tag, tip.note]
+                  : hint(moves, best)
                 : [
                     level === 3 ? '高级挑战' : '独立思考',
                     '轮到你执' + color(side) + '落子。先看有没有必须防守的地方，想听建议时随时叫我！',
                   ];
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [page, detail]);
   const detailProps = { prefs, back, level, start, open: setDetail };
   const canUndo = moves.length - (human ? 2 : 1) >= base;
   function review(g) {
@@ -177,7 +188,15 @@ function App() {
         toggle={() => change('sound')}
         settings={() => setModal('settings')}
       />
-      {detail?.kind === 'analysis' ? (
+      {detail?.kind === 'course' ? (
+        <Course
+          key={progressKey(detail.course, detail.branch)}
+          {...detailProps}
+          {...detail}
+          progress={progress}
+          solve={solve}
+        />
+      ) : detail?.kind === 'analysis' ? (
         <Analysis
           key={detail.moves.length}
           {...detailProps}
@@ -193,7 +212,13 @@ function App() {
       ) : detail?.kind === 'lesson' ? (
         <Practice {...detailProps} index={detail.index} solve={solve} />
       ) : page === 1 ? (
-        <School progress={progress} open={setDetail} rules={() => setModal('rules')} />
+        <School
+          tab={tab}
+          setTab={setTab}
+          progress={progress}
+          open={setDetail}
+          rules={() => setModal('rules')}
+        />
       ) : page === 2 ? (
         <Records game={game} saved={saved} review={review} />
       ) : (
@@ -282,6 +307,16 @@ function App() {
                 )}
                 <Rich text={note} />
               </p>
+              {tip && selected === null && (
+                <button
+                  className="learn-tip"
+                  onClick={() => setDetail({ kind: 'course', course: tip.course, branch: 0 })}
+                >
+                  <BookOpen />
+                  练一练 · {tip.course.title}
+                  <ChevronRight />
+                </button>
+              )}
             </Coach>
             <div className="row actions">
               <button className="cream" disabled={!canUndo} onClick={undo}>
@@ -320,7 +355,7 @@ function App() {
             五子棋规则
             <ChevronRight />
           </button>
-          <small>五子棋汪 1.0 · 棋局和学习进度仅保存在本机</small>
+          <small>五子棋汪 1.1 · 棋局和学习进度仅保存在本机</small>
         </Dialog>
       )}
       {modal === 'rules' && (
@@ -506,7 +541,9 @@ function Analysis({ info, back, play }) {
     </main>
   );
 }
-function School({ progress, open, rules }) {
+function School({ tab, setTab, progress, open, rules }) {
+  const routes = courses.flatMap((c) => c.routes.map((_, i) => progressKey(c, i)));
+  const passed = routes.filter((k) => cleared(progress[k])).length;
   const done = lessons.filter((_, i) => progress[i] === 'done').length;
   return (
     <main className="paper library">
@@ -515,7 +552,15 @@ function School({ progress, open, rules }) {
         <div>
           <h1>战术课堂</h1>
           <p>
-            已掌握 {done} / {lessons.length} 个棋形
+            {tab === 2 ? (
+              <>
+                已掌握 {done} / {lessons.length} 个棋形
+              </>
+            ) : (
+              <>
+                已完成 {passed} / {routes.length} 条变化
+              </>
+            )}
           </p>
         </div>
         <button className="cream" onClick={rules}>
@@ -523,31 +568,33 @@ function School({ progress, open, rules }) {
           规则速查
         </button>
       </div>
-      {levels.map((label, k) => (
-        <section key={label}>
-          <h2>
-            {label} · {['连五与防守', '先手与空间', '组合进攻'][k]}
-          </h2>
-          <div className="lesson-grid">
-            {lessons.map(
-              ({ title, level }, i) =>
-                level === k + 1 && (
-                  <button key={i} onClick={() => open({ kind: 'lesson', index: i })}>
-                    <b>{String(i + 1).padStart(2, '0')}</b>
-                    {title}
-                    {progress[i] === 'done' ? (
-                      <Check />
-                    ) : progress[i] === 'wrong' ? (
-                      <small>重练</small>
-                    ) : (
-                      <ChevronRight />
-                    )}
-                  </button>
-                ),
-            )}
-          </div>
-        </section>
-      ))}
+      <Curriculum tab={tab} setTab={setTab} open={open} progress={progress} />
+      {tab === 2 &&
+        levels.map((label, k) => (
+          <section key={label}>
+            <h2>
+              {label} · {['连五与防守', '先手与空间', '组合进攻'][k]}
+            </h2>
+            <div className="lesson-grid">
+              {lessons.map(
+                ({ title, level }, i) =>
+                  level === k + 1 && (
+                    <button key={i} onClick={() => open({ kind: 'lesson', index: i })}>
+                      <b>{String(i + 1).padStart(2, '0')}</b>
+                      {title}
+                      {progress[i] === 'done' ? (
+                        <Check />
+                      ) : progress[i] === 'wrong' ? (
+                        <small>重练</small>
+                      ) : (
+                        <ChevronRight />
+                      )}
+                    </button>
+                  ),
+              )}
+            </div>
+          </section>
+        ))}
       <section>
         <h2>
           <Trophy />

@@ -20,7 +20,7 @@ javac -encoding UTF-8 --release 8 -classpath "$jar" -d "$tmp/classes" android/Ma
 "$tools/d8" --lib "$jar" --min-api 26 --output "$tmp/dex" "$tmp"/classes/com/wuziqiwang/offline/*.class
 (cd "$tmp/dex" && zip -q "$tmp/base.apk" classes.dex)
 "$tools/zipalign" -f -p 4 "$tmp/base.apk" "$tmp/aligned.apk"
-apk="dist/WuziqiWang-v1.0.0.apk"
+apk="dist/WuziqiWang-v1.1.0.apk"
 "$tools/apksigner" sign --ks "$signing/wang.p12" --ks-key-alias wang --ks-pass "file:$signing/password" \
   --out "$apk" "$tmp/aligned.apk"
 "$tools/apksigner" verify --verbose "$apk"

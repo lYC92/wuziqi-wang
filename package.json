@@ -1,6 +1,6 @@
 {
   "name": "wuziqi-wang",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "五子棋汪 · 单机对弈、战术课堂与逐手复盘",
   "directories": {
     "test": "tests"
