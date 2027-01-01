@@ -1,0 +1,19 @@
+name: Attach signed Android package
+on:
+  push:
+    branches: [downloads-v1.1.0]
+    paths: [.github/workflows/attach-android.yml]
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Attach the verified APK to v1.1.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/contents/WuziqiWang-v1.1.0.apk?ref=f9a55579c7b1158c404307d520e98671ad90cc39" --jq .content | base64 -d > WuziqiWang-v1.1.0.apk
+          echo "a79331cb136af92bab3690e88dce91c04957d23bc16750c4138815135e52a985  WuziqiWang-v1.1.0.apk" | sha256sum -c -
+          gh release upload v1.1.0 WuziqiWang-v1.1.0.apk --repo "$GITHUB_REPOSITORY"
